@@ -18,6 +18,8 @@ def connect(**kwargs):
 		newkwargs['read_timeout']=int(newkwargs['read_timeout'])
 	if 'write_timeout' in newkwargs:
 		newkwargs['write_timeout']=int(newkwargs['write_timeout'])
+	if 'connect_timeout' in newkwargs:
+		newkwargs['connect_timeout']=int(newkwargs['connect_timeout'])
 	c = pymysql.connect(**newkwargs)
 	c.autocommit(True)
 	c.kwargs = dict(kwargs)
