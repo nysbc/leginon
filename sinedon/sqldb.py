@@ -14,6 +14,10 @@ def connect(**kwargs):
 		del newkwargs['engine']
 	if 'port' in newkwargs:
 		newkwargs['port']=int(newkwargs['port'])
+	if 'read_timeout' in newkwargs:
+		newkwargs['read_timeout']=int(newkwargs['read_timeout'])
+	if 'write_timeout' in newkwargs:
+		newkwargs['write_timeout']=int(newkwargs['write_timeout'])
 	c = pymysql.connect(**newkwargs)
 	c.autocommit(True)
 	c.kwargs = dict(kwargs)
